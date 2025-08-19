@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 app = FastAPI()
 @app.get("/")
 def read_root():
@@ -13,3 +13,17 @@ def multiply():
 @app.get("/items/{item_id}")
 def read_item(item_id:int):
     return {"item of":item_id}
+
+# ! with query params
+
+@app.get("/search")
+def search_item(query:str):
+    return {"search for",   query }
+
+# ! with dynamic all query params
+
+@app.get("/query")
+def query_item(request:Request):
+    queries = dict(request.query_params)
+    return{"All queries": queries}
+    
